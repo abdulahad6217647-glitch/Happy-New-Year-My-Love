@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:#050012;
+  color:white;
+  font-family:Arial,sans-serif;
+  font-variant:small-caps;
+  overflow:hidden;
+}
+
+#text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  text-align:center;
+  font-size:22px;
+  line-height:1.6;
+  animation:fade 1.5s ease;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translate(-50%,-45%);}
+  to{opacity:1; transform:translate(-50%,-50%);}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fw"></canvas>
+<div id="text"></div>
+
+<script>
+// ===== MESSAGE =====
+const lines=[
+"From Smart to Mrs Smart",
+  "Assalamualaikum, My Love 🤍",
+  "I Hope You Are Doing Well.",
+  "This New Year Is Not Just Another Year,",
+  "It Is A Promise I Want To Begin With You.",
+  "The Past Taught Us Patience And Understanding,",
+  "And Every Phase Made My Feelings Stronger.",
+  "Sometimes Situations Become Difficult,",
+  "But My Belief In Us Never Becomes Weak.",
+  "You Are Not Just A Part Of My Life,",
+  "You Are The Peace My Heart Looks For.",
+  "In 2026, I Pray That Allah Keeps Us Safe,",
+  "And Fills Our Days With Love And Happiness.",
+  "May Our Journey Be Full Of Understanding,",
+  "And Our Bond Grow Stronger Every Day.",
+  "Happy New Year 2026 ✨",
+  "Forever Yours, Always 🤍"
+];
+
+let i=0;
+const box=document.getElementById("text");
+
+function show(){
+  if(i<lines.length){
+    box.innerText=lines[i++];
+    setTimeout(show,7000);
+  }
+}
+show();
+
+// ===== FIREWORKS =====
+const c=document.getElementById("fw");
+const x=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+
+let fw=[];
+
+function launch(){
+  fw.push({
+    x:Math.random()*c.width,
+    y:c.height,
+    vy:Math.random()*4+6,
+    boom:false,
+    p:[]
+  });
+}
+setInterval(launch,900);
+
+function draw(){
+  x.clearRect(0,0,c.width,c.height);
+
+  fw.forEach((f,i)=>{
+    if(!f.boom){
+      f.y-=f.vy;
+      x.fillStyle="white";
+      x.fillRect(f.x,f.y,2,8);
+
+      if(f.y<c.height*0.45){
+        f.boom=true;
+        for(let a=0;a<50;a++){
+          f.p.push({
+            x:f.x,
+            y:f.y,
+            vx:Math.cos(a)*Math.random()*4,
+            vy:Math.sin(a)*Math.random()*4,
+            life:60
+          });
+        }
+      }
+    }else{
+      f.p.forEach(p=>{
+        x.fillStyle="rgba(255,255,255,"+(p.life/60)+")";
+        x.fillRect(p.x,p.y,2,2);
+        p.x+=p.vx;
+        p.y+=p.vy;
+        p.life--;
+      });
+    }
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
